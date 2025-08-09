@@ -1,12 +1,6 @@
 import { randomUUID } from "crypto";
 
-export interface Product {
-  id: string,
-  name: string,
-  price: number
-}
-
-export default class productModel {
+export default class ProductModel {
   private readonly _id: string = randomUUID();
 
   constructor(
@@ -28,13 +22,5 @@ export default class productModel {
 
   public set price(newPrice: number) {
     this._price = newPrice
-  }
-
-  public ToJson(): Product {
-    return {
-      id: this._id,
-      name: this._name,
-      price: this._price
-    }
   }
 }

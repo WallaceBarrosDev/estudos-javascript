@@ -1,19 +1,25 @@
-import {mkdir, readFile, writeFile} from "fs/promises";
-import productModel, {Product} from "../models/ProductModel.js";
-import {dirname} from "path";
+import ProductModel from "../models/ProductModel.js";
+import DataBaseApiService from "./DataBaseApiService.js";
 
 export default class ProductService {
   private static readonly _path: string = './src/db/productTable.json';
 
-  public static async create (name: string, price: number = 0) {
-    const newProduct = new productModel(name, price);
+  public static async create(name: string, price: number = 0) { 
+    const productTable = await DataBaseApiService.getTable(this._path); 
+    const newProduct = new ProductModel(name, price);
 
-    await mkdir(dirname(this._path), { recursive: true });
-    const fileText = await readFile(this._path, 'utf8').catch(() => '[]');
-    const productTable = JSON.parse(fileText) as Array<Product>;
+    DataBaseApiService.postNewItem(productTable, newProduct, this._path);
+  }
 
-    productTable.push(newProduct.ToJson());
+  public static async show() {
+    const productTable = await DataBaseApiService.getTable(this._path);
 
-    await writeFile(this._path, JSON.stringify(productTable, null, 2), 'utf8');
+    console.log(productTable);
+  }
+
+  public static async delete(id: string) {
+    const productTable = await DataBaseApiService.getTable(this._path);
+
+    await DataBaseApiService.postDeleteItem(productTable, id, this._path);
   }
 }
