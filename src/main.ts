@@ -1,5 +1,16 @@
-import {question} from "./services/readlineService";
+import productModel from "./models/ProductModel.js";
+import ProductService from "./services/ProductService.js";
+import {question, questionNumber} from "./services/readlineService.js";
 
-const name = question('Qual seu nome ? ');
+async function main() {
+  console.clear();
 
-console.log(`Olá ${name}, bem vindo ao sistema`);
+  const name = await question('Digite o nome do produto: ');
+  const price = await questionNumber('Digite o preço do produto: ');
+
+  await ProductService.create(name, price);
+
+  console.log(`O produto de nome: ${name}, foi criado`);
+}
+
+main();
