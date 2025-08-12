@@ -1,6 +1,7 @@
 export default class InventoryModel { 
   constructor(
-    public warehouse_id: string,
-    public product_id: string
+    private warehouse_id: string,
+    private product_id: string,
+    private amunt: number
   ) {}
 }

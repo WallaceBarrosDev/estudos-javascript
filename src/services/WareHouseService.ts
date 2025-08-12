@@ -7,7 +7,7 @@ export default class WareHouseService {
   public static async create(name: string) {
     const warehouseTable = await DataBaseApiService.getTable(this._path);
     const newWareHouse = new WareHouseModel(name);
-    DataBaseApiService.postNewItem(warehouseTable, newWareHouse, this._path);
+    DataBaseApiService.postNewItem<WareHouseModel>(warehouseTable, newWareHouse, this._path);
   }
 
   public static async show() {
@@ -19,6 +19,6 @@ export default class WareHouseService {
   public static async delete(id: string) {
     const productTable = await DataBaseApiService.getTable(this._path);
 
-    await DataBaseApiService.postDeleteItem(productTable, id, this._path);
+    await DataBaseApiService.postDeleteItem<WareHouseModel>(productTable, id, this._path);
   }
 }

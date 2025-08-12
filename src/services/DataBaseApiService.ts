@@ -2,7 +2,7 @@ import {mkdir, readFile, writeFile} from "fs/promises";
 import {dirname} from "path";
 
 interface HasId {
-  _id: string;
+  get id(): string;
 }
 
 export default class DataBaseApiService {
@@ -18,7 +18,7 @@ export default class DataBaseApiService {
   }
 
   public static async postDeleteItem<T extends HasId>(myTable: Array<T>, itemId: string, path: string) {
-    const newTable = myTable.filter(item => item._id !== itemId);
+    const newTable = myTable.filter(item => item.id !== itemId);
     await writeFile(path, JSON.stringify(newTable, null, 2), 'utf8');
   }
 }
