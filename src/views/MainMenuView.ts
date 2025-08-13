@@ -1,3 +1,4 @@
+import MarketMenuController from "../controllers/MarketMenuController.js";
 import colorText from "../services/ColorTextService.js";
 import {question} from "../services/readlineService.js";
 
@@ -15,15 +16,15 @@ export default class MainMenuView {
     return await question('Selecione uma opção: ');
   }
 
-  public static switchResponse(result: string) {
+  public static async switchResponse(result: string) {
     console.clear();
     switch(result) {
-      case '1': this._unavailableMenu('Mercado'); break;
+      case '1': await MarketMenuController.index(); break;
       case '2': this._unavailableMenu('Deposito'); break;
       case '3': this._unavailableMenu('Loja'); break;
       case 'sair': colorText('saindo ...', 'verde'); break;
       default: colorText('valor invalido', 'vermelho'); break;
     }
-    console.log('\n')
+    console.log('\n');
   }
 }

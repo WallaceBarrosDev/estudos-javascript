@@ -1,5 +1,5 @@
-import MainMenuController from "./controllers/mainMenuController.js";
-import colorText from "./services/ColorTextService.js";
+import MainMenuController from "./controllers/MainMenuController.js";
+
 
 async function main() {
   console.clear();

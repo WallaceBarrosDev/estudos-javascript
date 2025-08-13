@@ -11,10 +11,8 @@ export default class ProductService {
     DataBaseApiService.postNewItem(productTable, newProduct, this._path);
   }
 
-  public static async show() {
-    const productTable = await DataBaseApiService.getTable(this._path);
-
-    console.log(productTable);
+  public static async show(): Promise<Array<ProductModel>> {
+    return await DataBaseApiService.getTable(this._path);
   }
 
   public static async delete(id: string) {
