@@ -8,7 +8,7 @@ export default class MarketMenuController {
     do {
       const tableProducts = await ProductService.show();
       condition = await MarketMenuView.index(tableProducts);
-      MarketMenuView.switchResponse(condition, tableProducts.length);
+      await MarketMenuView.switchResponse(condition, tableProducts);
     } while(condition !== 'voltar')
   }
 }

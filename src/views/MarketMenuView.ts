@@ -1,3 +1,4 @@
+import ProductMenuController from '../controllers/PorductMenuController.js';
 import ProductModel from '../models/ProductModel.js';
 import colorText from '../services/ColorTextService.js';
 import { question } from '../services/readlineService.js';
@@ -13,15 +14,12 @@ export default class MarketMenuView {
     return await question('Selecione uma opção: ');
   }
 
-  public static async switchResponse(condition: string, tableProductsSize: number) {
+  public static async switchResponse(condition: string, tableProducts: Array<ProductModel>) {
     console.clear();
-    /*switch(result) {
-      case 'voltar': colorText('voltando ...', 'verde'); break;
-      default: colorText('valor invalido', 'vermelho'); break;
-      }*/
+    const id =  parseInt(condition)
 
-    if (parseInt(condition) >= 0 && parseInt(condition) <= tableProductsSize) {
-      console.log('entendo no id: ' + condition);
+    if (id >= 0 && id < tableProducts.length) {
+      await ProductMenuController.index(tableProducts[id]);
       return
     } 
 

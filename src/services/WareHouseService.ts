@@ -16,6 +16,11 @@ export default class WareHouseService {
     console.log(warehouseTable);
   }
 
+  public static async getWarehouse() {
+    const warehouseTable = await DataBaseApiService.getTable(this._path);
+    return warehouseTable[0];
+  }
+
   public static async delete(id: string) {
     const productTable = await DataBaseApiService.getTable(this._path);
 
