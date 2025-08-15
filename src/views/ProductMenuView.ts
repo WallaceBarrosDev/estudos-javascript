@@ -1,6 +1,10 @@
 import colorText from '../services/ColorTextService.js'
 import ProductModel from '../models/ProductModel.js'
 import { question, questionNumber } from '../services/readlineService.js'
+import InventoryModel from '../models/InventoryModel.js';
+import WareHouseService from '../services/WareHouseService.js';
+import WareHouseModel from '../models/WareHouseModel.js';
+import InventoryService from '../services/InventoryService.js';
 
 export default class ProductMenuView {
 
@@ -39,7 +43,11 @@ export default class ProductMenuView {
 
     if(condition === '1') {
       colorText('compra confirmada ...', 'verde')
-      return
+
+      const warehouse = await WareHouseService.getWarehouse() as WareHouseModel;
+      const newInventory = new InventoryModel(warehouse.id, product.id, amout);
+      InventoryService
+      return 
     }
 
     colorText('Compra cancelada ...', 'vermelho');

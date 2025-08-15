@@ -3,13 +3,6 @@ export default class InventoryService {
 
   public static async create(name: string) {
 
-
-
-    /*
-       const warehouseTable = await DataBaseApiService.getTable(this._path);
-       const newWareHouse = new WareHouseModel(name);
-       DataBaseApiService.postNewItem(warehouseTable, newWareHouse, this._path);
-       */
   }
 
   /*
