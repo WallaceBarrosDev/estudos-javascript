@@ -1,10 +1,9 @@
-import { question } from "./services/readlineService.js";
+import MainMenuController from "./controllers/MainMenuController.js";
+
 
 async function main() {
-  const nome = await question('Digite seu nome: ');
-  console.log(`Olá, ${nome}!`);
-
+  console.clear();
+  MainMenuController.index();
 }
 
-console.clear();
 main();
